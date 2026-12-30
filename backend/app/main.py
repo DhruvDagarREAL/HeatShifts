@@ -13,9 +13,7 @@ from .solver import optimize
 app = FastAPI(title="HeatShift", version="1")
 fixtures = {
     p.stem: p
-    for p in sorted(
-        (Path(__file__).resolve().parents[2] / "data" / "fixtures").glob("*.json")
-    )
+    for p in sorted((Path(__file__).resolve().parents[1] / "fixtures").glob("*.json"))
 }
 
 

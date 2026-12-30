@@ -5,7 +5,7 @@
   "scripts": {
     "test": "playwright test",
     "build": "tsc --noEmit && vite build",
-    "dev": "vite"
+    "dev": "vite --mode standalone"
   },
   "keywords": [],
   "author": "",

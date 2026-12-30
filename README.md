@@ -18,6 +18,33 @@ These are synthetic indoor readings. The model cannot predict health outcomes, c
 
 [Install the demo](#run-from-the-project-root) · [Experiment report](experiments/report.md) · [Methods](#calculation-and-verification)
 
+## Vercel Services
+
+Import this repository as one Vercel project. Set Root Directory to the repository root and leave project build overrides unset. The root [vercel.json](vercel.json) defines two independently built services.
+
+| Public path | Service | Source |
+|---|---|---|
+| `/health` and `/api/*` | FastAPI backend | `backend/app/main.py` and `backend/fixtures/` |
+| All remaining paths | Vite frontend | `frontend/src/` and bundled `frontend/results/` |
+
+The browser calls relative URLs on the same origin. FastAPI receives the full API prefix. Neither service calls another from a server function, so no service bindings or API URL environment variables are required. FastAPI's interactive docs are available on standalone Uvicorn only. The public optimizer accepts unauthenticated requests and consumes compute.
+
+Run from the repository root with Node, Python 3.12 and uv installed. On Windows, use a Linux checkout in WSL if the CLI cannot create build-cache symlinks.
+
+```sh
+npx --yes vercel@69.11.1 dev --local --listen 127.0.0.1:3147
+```
+
+Open http://127.0.0.1:3147. To run the browser suite against that local server, install frontend dependencies with `npm --prefix frontend ci` and use a second PowerShell terminal with Chrome installed.
+
+```powershell
+$env:HEATSHIFT_TEST_ORIGIN = "http://127.0.0.1:3147"
+npm.cmd --prefix frontend test
+Remove-Item Env:HEATSHIFT_TEST_ORIGIN
+```
+
+This test setting only selects the browser test target. Standalone Vite development uses a local proxy to Uvicorn on port 8000. Production uses project rewrites.
+
 Open **Evidence** to inspect the saved synthetic experiment, filter cases, compare class exposures and download the complete data. The [experiment report](experiments/report.md) explains the trade-offs and [protocol](experiments/protocol.md) describes the paired design.
 
 ## Reproduce the evidence
@@ -75,7 +102,7 @@ Invoke-RestMethod "$base/optimize?mode=equity-aware" -Method Post -ContentType a
 
 ## Contract
 
-GET /health checks availability. GET /api/fixtures lists IDs. GET /api/fixtures/{id} returns a version 1 scenario. Both POST routes take that same JSON body. See [example](data/fixtures/reserve.json) and [schema](backend/app/schemas.py).
+GET /health checks availability. GET /api/fixtures lists IDs. GET /api/fixtures/{id} returns a version 1 scenario. Both POST routes take that same JSON body. See [example](backend/fixtures/reserve.json) and [schema](backend/app/schemas.py).
 
 Use anonymous IDs and a single day of non-overlapping HH:MM periods. Each group has at least one session. A teacher or group can appear only once per period. Rooms list supported session types in facilities. The policy limits total changed sessions relative to original_room_id. Each change counts once, so a swap costs two moves. Fixed sessions retain their rooms.
 

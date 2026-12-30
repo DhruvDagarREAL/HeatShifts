@@ -52,7 +52,7 @@ The two reference changes preserved the aggregate counts. Spatial offsets revers
 
 All 60 originals were valid and all 120 optimizations proved optimal. The independent evaluator verified all 180 assignments with zero capacity, overlap or other restriction violations. No timeouts or exclusions occurred. Four additional controls were kept separate. Closure returned BLOCKED_POLICY, a missing reading returned MISSING_DATA, and a capacity violation invalidated the fixed original and made both solves INFEASIBLE. The zero case returned zero exposure and moves. Percent reductions are undefined there.
 
-Python 3.12.9, OR-Tools 9.15.6755, one worker, solver seed 0, ten seconds per optimization. Runtime covers the evaluator or full optimizer call, excluding subsequent sensitivity analysis and disk writes. Two executions agreed across the 192 method records on all shared non-timing fields. Timing varies by machine. See [reproduction instructions](../README.md), [inputs](results/inputs.json), [rows](results/benchmark.csv) and [summary](results/summary.json).
+Python 3.12.9, OR-Tools 9.15.6755, one worker, solver seed 0, ten seconds per optimization. Runtime covers the evaluator or full optimizer call, excluding subsequent sensitivity analysis and disk writes. Two executions agreed across the 192 method records on all shared non-timing fields. Timing varies by machine. See [reproduction instructions](../README.md), [inputs](../frontend/results/inputs.json), [rows](../frontend/results/benchmark.csv) and [summary](../frontend/results/summary.json).
 
 ## Limits and sources
 

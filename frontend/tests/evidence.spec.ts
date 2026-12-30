@@ -20,7 +20,7 @@ test("evidence explores the archived data and exports original files", async ({
     const download = await pending;
     expect(
       (await readFile(await download.path())).equals(
-        await readFile("../experiments/results/" + name),
+        await readFile("results/" + name),
       ),
     ).toBe(true);
   }

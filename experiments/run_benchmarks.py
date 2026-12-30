@@ -14,13 +14,13 @@ from backend.app.schemas import Scenario
 from backend.app.solver import optimize
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "experiments/results"
+OUT = ROOT / "frontend/results"
 METHODS = ("baseline", "efficiency-first", "equity-aware")
 
 
 def cedar():
     return Scenario.model_validate_json(
-        (ROOT / "data/fixtures/cedar.json").read_bytes()
+        (ROOT / "backend/fixtures/cedar.json").read_bytes()
     )
 
 

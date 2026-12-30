@@ -1,9 +1,9 @@
 import { useState } from "react";
-import report from "../../experiments/results/summary.json";
-import versions from "../../experiments/results/versions.json";
-import csv from "../../experiments/results/benchmark.csv?url";
-import json from "../../experiments/results/benchmark.json?url";
-import inputs from "../../experiments/results/inputs.json?url";
+import report from "../results/summary.json";
+import versions from "../results/versions.json";
+import csv from "../results/benchmark.csv?url";
+import json from "../results/benchmark.json?url";
+import inputs from "../results/inputs.json?url";
 import { fmt } from "./model";
 import "./evidence.css";
 
