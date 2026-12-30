@@ -1,0 +1,174 @@
+{
+  "scenario_date": "2026-05-14",
+  "version": "1",
+  "scenario_id": "reserve",
+  "name": "Synthetic school / reserve",
+  "synthetic": true,
+  "sources": [
+    "Hand-built synthetic indoor inputs"
+  ],
+  "assumptions": [
+    "First period rooms are fixed",
+    "Reading ages are simulated"
+  ],
+  "reference_c": 25,
+  "groups": [
+    {
+      "group_id": "A",
+      "student_count": 30,
+      "accessibility_requirement": true
+    },
+    {
+      "group_id": "B",
+      "student_count": 15,
+      "accessibility_requirement": false
+    }
+  ],
+  "rooms": [
+    {
+      "room_id": "C",
+      "capacity": 30,
+      "accessibility_flag": true,
+      "available_periods": [
+        "P1",
+        "P2"
+      ],
+      "eligible": true,
+      "facilities": [
+        "general"
+      ]
+    },
+    {
+      "room_id": "H",
+      "capacity": 30,
+      "accessibility_flag": true,
+      "available_periods": [
+        "P1",
+        "P2"
+      ],
+      "eligible": true,
+      "facilities": [
+        "general"
+      ]
+    },
+    {
+      "room_id": "R",
+      "capacity": 30,
+      "accessibility_flag": true,
+      "available_periods": [
+        "P1",
+        "P2"
+      ],
+      "eligible": true,
+      "facilities": [
+        "general"
+      ]
+    }
+  ],
+  "periods": [
+    {
+      "period_id": "P1",
+      "start": "10:00",
+      "end": "11:00",
+      "duration_minutes": 60
+    },
+    {
+      "period_id": "P2",
+      "start": "11:00",
+      "end": "12:00",
+      "duration_minutes": 60
+    }
+  ],
+  "sessions": [
+    {
+      "period_id": "P1",
+      "group_id": "A",
+      "teacher_id": "T0",
+      "required_room_type": "general",
+      "original_room_id": "C",
+      "fixed": true
+    },
+    {
+      "period_id": "P1",
+      "group_id": "B",
+      "teacher_id": "T1",
+      "required_room_type": "general",
+      "original_room_id": "H",
+      "fixed": true
+    },
+    {
+      "period_id": "P2",
+      "group_id": "A",
+      "teacher_id": "T0",
+      "required_room_type": "general",
+      "original_room_id": "C",
+      "fixed": false
+    },
+    {
+      "period_id": "P2",
+      "group_id": "B",
+      "teacher_id": "T1",
+      "required_room_type": "general",
+      "original_room_id": "H",
+      "fixed": false
+    }
+  ],
+  "indoor_temperature": [
+    {
+      "room_id": "C",
+      "period_id": "P1",
+      "value_c": 25,
+      "source_type": "synthetic_indoor",
+      "scenario_id": "reserve",
+      "age_minutes": 0
+    },
+    {
+      "room_id": "H",
+      "period_id": "P1",
+      "value_c": 29,
+      "source_type": "synthetic_indoor",
+      "scenario_id": "reserve",
+      "age_minutes": 0
+    },
+    {
+      "room_id": "R",
+      "period_id": "P1",
+      "value_c": 26,
+      "source_type": "synthetic_indoor",
+      "scenario_id": "reserve",
+      "age_minutes": 0
+    },
+    {
+      "room_id": "C",
+      "period_id": "P2",
+      "value_c": 25,
+      "source_type": "synthetic_indoor",
+      "scenario_id": "reserve",
+      "age_minutes": 0
+    },
+    {
+      "room_id": "H",
+      "period_id": "P2",
+      "value_c": 29,
+      "source_type": "synthetic_indoor",
+      "scenario_id": "reserve",
+      "age_minutes": 0
+    },
+    {
+      "room_id": "R",
+      "period_id": "P2",
+      "value_c": 26,
+      "source_type": "synthetic_indoor",
+      "scenario_id": "reserve",
+      "age_minutes": 0
+    }
+  ],
+  "policy": {
+    "closure": false,
+    "prohibited_rooms": [],
+    "prohibited_periods": [],
+    "max_moves": 2,
+    "max_age_minutes": 30,
+    "authority": "Fictional school administrator"
+  }
+}

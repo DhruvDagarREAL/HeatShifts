@@ -1,0 +1,77 @@
+.evidence {
+  margin-top: 28px;
+}
+.evidence a {
+  color: #28578c;
+}
+.evidence td {
+  white-space: nowrap;
+}
+.evidence p {
+  max-width: 98ch;
+}
+.takeaways,
+.plotgrid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 20px 0;
+}
+.takeaways div {
+  border-left: 3px solid #d66b39;
+  padding-left: 16px;
+  line-height: 1.5;
+}
+.takeaways strong {
+  display: block;
+  color: #295886;
+}
+.plotgrid {
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+}
+.plotgrid svg {
+  width: 100%;
+  font-size: 12px;
+  fill: #425262;
+}
+.plotgrid circle {
+  cursor: pointer;
+}
+.plotgrid h3 {
+  margin: 0 0 12px;
+}
+.mini {
+  display: grid;
+  grid-template-columns: 30px 1fr 132px;
+  gap: 9px;
+  align-items: center;
+  margin: 12px 0;
+  font-size: 12px;
+}
+.mini > div > div {
+  background: #f4f6f8;
+  margin: 2px 0;
+}
+.mini > div > div > div {
+  height: 6px;
+}
+.evidence .actions {
+  gap: 22px;
+}
+@media (max-width: 860px) {
+  .takeaways,
+  .plotgrid {
+    grid-template-columns: 100%;
+  }
+  .mini {
+    grid-template-columns: 24px 1fr 118px;
+    font-size: 11px;
+  }
+  nav {
+    overflow: auto;
+  }
+  nav button {
+    white-space: nowrap;
+  }
+}
