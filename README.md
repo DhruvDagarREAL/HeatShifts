@@ -4,10 +4,11 @@
 
 Built by Dhruv Dagar for HackTheCure · Environmental Development · [MIT license](LICENSE)
 
-![HeatShift overview of the synthetic Cedar Grove school day](docs/overview.png)
-
 ## Check it out!!
 https://heatshift-hazel.vercel.app/
+
+![HeatShift overview of the synthetic Cedar Grove school day](docs/overview.png)
+
 
 ## One school day, two priorities
 
