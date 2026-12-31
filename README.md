@@ -6,6 +6,9 @@ Built by Dhruv Dagar for HackTheCure · Environmental Development · [MIT licens
 
 ![HeatShift overview of the synthetic Cedar Grove school day](docs/overview.png)
 
+## Check it out!!
+https://heatshift-hazel.vercel.app/
+
 ## One school day, two priorities
 
 | Cedar Grove plan | Total (student-degree-hours) | Worst class (degree-hours) | Room changes |
